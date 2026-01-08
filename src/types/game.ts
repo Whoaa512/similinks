@@ -13,12 +13,16 @@ export interface Group {
   isVibe?: boolean;
 }
 
+export type FeedbackType = 'correct' | 'wrong' | 'one-away' | null;
+
 export interface GameState {
   puzzle: Puzzle;
   selected: Set<string>;
   solved: string[];
   mistakes: number;
   phase: 'playing' | 'won' | 'lost';
+  feedback: FeedbackType;
+  lastSolvedGroupId: string | null;
 }
 
 export type GameAction =
@@ -29,4 +33,6 @@ export type GameAction =
   | { type: 'SOLVE_GROUP'; groupId: string }
   | { type: 'ADD_MISTAKE' }
   | { type: 'SET_PHASE'; phase: GameState['phase'] }
+  | { type: 'CLEAR_FEEDBACK' }
+  | { type: 'SHUFFLE' }
   | { type: 'RESET'; puzzle: Puzzle };

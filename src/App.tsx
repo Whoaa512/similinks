@@ -1,11 +1,7 @@
 import { GameProvider } from './context';
-import { Grid } from './components';
+import { Grid, Controls, Toast } from './components';
 import { samplePuzzle } from './data/samplePuzzle';
 import styles from './App.module.css';
-
-function GameInfo() {
-  return null;
-}
 
 export default function App() {
   return (
@@ -14,8 +10,9 @@ export default function App() {
         <h1 className={styles.title}>SIMILINKS</h1>
       </header>
       <GameProvider puzzle={samplePuzzle}>
+        <Toast />
         <Grid />
-        <GameInfo />
+        <Controls />
       </GameProvider>
     </div>
   );

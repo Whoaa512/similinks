@@ -1,0 +1,42 @@
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 8px;
+}
+
+.button {
+  padding: 12px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover {
+  background: var(--tile-bg);
+}
+
+.button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.submit {
+  background: var(--tile-selected-bg);
+  color: var(--tile-selected-text);
+  border-color: var(--tile-selected-bg);
+}
+
+.submit:not(:disabled):hover {
+  background: var(--tile-selected-bg);
+  opacity: 0.9;
+}
