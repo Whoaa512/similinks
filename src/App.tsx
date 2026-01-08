@@ -1,5 +1,12 @@
 import { GameProvider } from './context';
-import { Grid, Controls, Toast, MistakesIndicator, SolvedGroups } from './components';
+import {
+  Grid,
+  Controls,
+  Toast,
+  MistakesIndicator,
+  SolvedGroups,
+  GameOverScreen,
+} from './components';
 import { samplePuzzle } from './data/samplePuzzle';
 import styles from './App.module.css';
 
@@ -15,6 +22,7 @@ export default function App() {
         <Grid />
         <Controls />
         <MistakesIndicator />
+        <GameOverScreen />
       </GameProvider>
     </div>
   );

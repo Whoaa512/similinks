@@ -1,0 +1,98 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.message {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stats {
+  font-size: 16px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.revealLabel {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text);
+  opacity: 0.6;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--tier-text);
+  text-align: center;
+}
+
+.theme {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.items {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.tier1 {
+  background: var(--tier-1);
+}
+
+.tier2 {
+  background: var(--tier-2);
+}
+
+.tier3 {
+  background: var(--tier-3);
+}
+
+.tier4 {
+  background: var(--tier-4);
+}
+
+.tryAgain {
+  margin-top: 8px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.tryAgain:hover {
+  opacity: 0.9;
+}
