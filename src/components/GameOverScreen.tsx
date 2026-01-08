@@ -9,7 +9,7 @@ const TIER_CLASSES: Record<1 | 2 | 3 | 4, string> = {
 };
 
 export function GameOverScreen() {
-  const { state } = useGame();
+  const { state, dispatch } = useGame();
 
   if (state.phase === 'playing') return null;
 
@@ -18,8 +18,8 @@ export function GameOverScreen() {
     (g) => !state.solved.includes(g.id)
   );
 
-  const handleTryAgain = () => {
-    window.location.reload();
+  const handleRestart = () => {
+    dispatch({ type: 'RESTART' });
   };
 
   return (
@@ -51,11 +51,9 @@ export function GameOverScreen() {
         </div>
       )}
 
-      {!won && (
-        <button className={styles.tryAgain} onClick={handleTryAgain}>
-          Try Again
-        </button>
-      )}
+      <button className={styles.tryAgain} onClick={handleRestart}>
+        {won ? 'Play Again' : 'Try Again'}
+      </button>
     </div>
   );
 }

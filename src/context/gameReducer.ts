@@ -131,6 +131,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'RESET':
       return createInitialState(action.puzzle);
 
+    case 'RESTART': {
+      const shuffledGroups = state.puzzle.groups.map((g) => ({
+        ...g,
+        items: shuffleArray(g.items),
+      }));
+      return createInitialState({ ...state.puzzle, groups: shuffledGroups });
+    }
+
     default:
       return state;
   }

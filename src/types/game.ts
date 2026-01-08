@@ -35,4 +35,5 @@ export type GameAction =
   | { type: 'SET_PHASE'; phase: GameState['phase'] }
   | { type: 'CLEAR_FEEDBACK' }
   | { type: 'SHUFFLE' }
-  | { type: 'RESET'; puzzle: Puzzle };
+  | { type: 'RESET'; puzzle: Puzzle }
+  | { type: 'RESTART' };
