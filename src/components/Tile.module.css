@@ -27,3 +27,8 @@
   background: var(--tile-selected-bg);
   color: var(--tile-selected-text);
 }
+
+.tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
