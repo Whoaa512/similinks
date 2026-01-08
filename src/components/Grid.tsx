@@ -8,10 +8,13 @@ export function Grid() {
 
   const unsolvedItems = useMemo(() => {
     const solvedGroupIds = new Set(state.solved);
-    return state.puzzle.groups
-      .filter((g) => !solvedGroupIds.has(g.id))
-      .flatMap((g) => g.items);
-  }, [state.puzzle.groups, state.solved]);
+    const solvedItems = new Set(
+      state.puzzle.groups
+        .filter((g) => solvedGroupIds.has(g.id))
+        .flatMap((g) => g.items)
+    );
+    return state.displayOrder.filter((item) => !solvedItems.has(item));
+  }, [state.displayOrder, state.puzzle.groups, state.solved]);
 
   return (
     <div className={styles.grid} role="grid" aria-label="Game grid">

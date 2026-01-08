@@ -115,13 +115,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, feedback: null };
 
     case 'SHUFFLE': {
-      const shuffledGroups = state.puzzle.groups.map((g) => ({
-        ...g,
-        items: shuffleArray(g.items),
-      }));
+      const solvedSet = new Set(state.solved);
+      const solvedItems = state.puzzle.groups
+        .filter((g) => solvedSet.has(g.id))
+        .flatMap((g) => g.items);
+      const unsolvedItems = state.displayOrder.filter((item) => !solvedItems.includes(item));
+      const shuffledUnsolved = shuffleArray(unsolvedItems);
       return {
         ...state,
-        puzzle: { ...state.puzzle, groups: shuffledGroups },
+        displayOrder: [...solvedItems, ...shuffledUnsolved],
       };
     }
 
@@ -131,13 +133,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'RESET':
       return createInitialState(action.puzzle);
 
-    case 'RESTART': {
-      const shuffledGroups = state.puzzle.groups.map((g) => ({
-        ...g,
-        items: shuffleArray(g.items),
-      }));
-      return createInitialState({ ...state.puzzle, groups: shuffledGroups });
-    }
+    case 'RESTART':
+      return createInitialState(state.puzzle);
 
     default:
       return state;
@@ -145,8 +142,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 }
 
 export function createInitialState(puzzle: Puzzle): GameState {
+  const allItems = shuffleArray(puzzle.groups.flatMap((g) => g.items));
   return {
     puzzle,
+    displayOrder: allItems,
     selected: new Set(),
     solved: [],
     mistakes: 0,

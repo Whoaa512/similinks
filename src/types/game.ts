@@ -17,6 +17,7 @@ export type FeedbackType = 'correct' | 'wrong' | 'one-away' | null;
 
 export interface GameState {
   puzzle: Puzzle;
+  displayOrder: string[];
   selected: Set<string>;
   solved: string[];
   mistakes: number;
