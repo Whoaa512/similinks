@@ -1,0 +1,35 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.filled {
+  background-color: var(--text);
+}
+
+.empty {
+  background-color: var(--text);
+  opacity: 0.25;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.6;
+  margin-left: 4px;
+}
