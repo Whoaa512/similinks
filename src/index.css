@@ -6,6 +6,12 @@
   --tile-selected-bg: #4a6fa5;
   --tile-selected-text: #ffffff;
   --border: #3d3d5c;
+
+  --tier-1: #f9df6d;
+  --tier-2: #a0c35a;
+  --tier-3: #b0c4ef;
+  --tier-4: #ba81c5;
+  --tier-text: #1a1a2e;
 }
 
 *,
