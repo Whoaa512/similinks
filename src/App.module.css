@@ -1,0 +1,27 @@
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.info {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+}
+
+.selectedCount {
+  color: var(--tile-selected-bg);
+  font-weight: 600;
+}

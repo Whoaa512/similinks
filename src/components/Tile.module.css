@@ -1,0 +1,29 @@
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--tile-bg);
+  color: var(--tile-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.tile:active {
+  transform: scale(0.95);
+}
+
+.selected {
+  background: var(--tile-selected-bg);
+  color: var(--tile-selected-text);
+}
