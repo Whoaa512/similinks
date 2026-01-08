@@ -77,6 +77,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (result.type === 'one-away') {
         return {
           ...state,
+          selected: new Set(),
           feedback: 'one-away',
         };
       }
